@@ -6,8 +6,10 @@
 //
 
 import SwiftUI
+
 struct AddView: View {
     @Environment(\.dismiss) var dismiss
+    @ObservedObject var store: TransactionStore
     @State private var amount: String = ""
     @State private var category: String = "食費"
     @State private var type: String = "支出"
@@ -53,11 +55,8 @@ struct AddView: View {
         }
     }
     func saveTransaction() {
-        print("保存: ¥\(amount), \(category), \(type), \(date)")
-        // TODO: 保存先へ接続 (StateObject や CoreData 等)
+        guard let amountValue = Double(amount) else { return }
+        let new = Transaction(type: type, amount: amountValue, category: category, date: date)
+        store.add(new)
     }
-}
-
-#Preview {
-    AddView()
 }
