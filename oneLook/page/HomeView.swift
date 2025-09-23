@@ -42,6 +42,20 @@ struct HomeView: View {
                         }
                         .frame(height: 200)
                         .padding()
+                        //各カテゴリ支出の明細リスト表示
+                        VStack(alignment: .leading, spacing: 8) {
+                            ForEach(categoryExpenses) { expense in
+                                HStack {
+                                    Text(expense.category)
+                                        .font(.body)
+                                    Spacer()
+                                    Text("¥\(Int(expense.amount))")
+                                        .bold()
+                                }
+                                .padding(.horizontal)
+                            }
+                        }
+                        .padding(.bottom)
                     }
                 }
                 // 悬浮按钮
